@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Badge, statusVariant } from '../components/ui/Badge';
 import { Avatar } from '../components/ui/Avatar';
 import { Pagination } from '../components/ui/Pagination';
@@ -54,32 +55,35 @@ const InviteModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  return (
+  return createPortal(
     <div
-      className="invite-modal__backdrop"
+      className="modal-overlay"
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+      role="presentation"
     >
-      <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="invite-modal-title" tabIndex={-1} className="invite-modal__dialog">
+      <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="invite-modal-title" tabIndex={-1} className="modal invite-modal__dialog">
         {/* Header */}
-        <div className="invite-modal__header">
-          <div>
+        <div className="modal__header invite-modal__header">
+          <div className="invite-modal__header-left">
             <div className="invite-modal__title-row">
-              <div className="invite-modal__icon">
+              <div className="invite-modal__icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" strokeWidth="1.6">
                   <path d="M8 1v14M1 8h14"/>
                 </svg>
               </div>
-              <h2 id="invite-modal-title" className="invite-modal__title">Invite Team Member</h2>
+              <div>
+                <h2 id="invite-modal-title" className="modal__header-title">Invite Team Member</h2>
+                <p className="invite-modal__subtitle">Send a role-specific invite link</p>
+              </div>
             </div>
-            <p className="invite-modal__subtitle">Send a role-specific invite link</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close invite dialog"
-            className="invite-modal__close-btn"
+            className="modal__header-close"
           >
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <path d="M2 2l12 12M14 2L2 14"/>
             </svg>
           </button>
@@ -87,127 +91,132 @@ const InviteModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
         {inviteUrl ? (
           /* ── Success state ── */
-          <div>
-            <div className="invite-modal__success-banner">
-              <div className="invite-modal__success-emoji">🎉</div>
-              <div>
-                <div className="invite-modal__success-title">Invite link created!</div>
-                <div className="invite-modal__success-sub">Share this link with {email}. It expires in 48 hours.</div>
-              </div>
-            </div>
-
-            <div className="invite-modal__link-group">
-              <div className="invite-modal__link-label">Invite Link</div>
-              <div className="invite-modal__link-box">
-                <div className="invite-modal__link-url">
-                  {inviteUrl}
+          <>
+            <div className="modal__body">
+              <div className="invite-modal__success-banner">
+                <div className="invite-modal__success-emoji" aria-hidden="true">🎉</div>
+                <div>
+                  <div className="invite-modal__success-title">Invite link created!</div>
+                  <div className="invite-modal__success-sub">Share this link with {email}. It expires in 48 hours.</div>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className={`invite-modal__copy-btn${copied ? ' invite-modal__copy-btn--copied' : ''}`}
-                >
-                  {copied ? (
-                    <><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 8l4 4 8-8"/></svg> Copied!</>
-                  ) : (
-                    <><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg> Copy Link</>
-                  )}
-                </button>
+              </div>
+
+              <div className="invite-modal__link-group">
+                <div className="invite-modal__link-label">Invite Link</div>
+                <div className="invite-modal__link-box">
+                  <div className="invite-modal__link-url">
+                    {inviteUrl}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className={`invite-modal__copy-btn${copied ? ' invite-modal__copy-btn--copied' : ''}`}
+                  >
+                    {copied ? (
+                      <><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 8l4 4 8-8"/></svg> Copied!</>
+                    ) : (
+                      <><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg> Copy Link</>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div className="invite-modal__actions">
+            <div className="modal__footer invite-modal__actions">
               <button
                 type="button"
                 onClick={() => { setInviteUrl(''); setEmail(''); }}
-                className="invite-modal__btn-secondary"
+                className="btn btn--secondary"
               >
                 Invite Another
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="invite-modal__btn-done"
+                className="btn btn--primary"
               >
                 Done
               </button>
             </div>
-          </div>
+          </>
         ) : (
           /* ── Form ── */
-          <form onSubmit={handleCreate}>
-            <div className="form-group invite-modal__field">
-              <label className="form-group__label" htmlFor="invite-email">Email address <span className="invite-modal__required">*</span></label>
-              <input
-                className="form-group__input"
-                type="email"
-                id="invite-email"
-                required
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                placeholder="colleague@timeflow.com"
-                autoFocus
-              />
-            </div>
-
-            <fieldset className="form-group invite-modal__fieldset">
-              <legend className="form-group__label">Role <span className="invite-modal__required">*</span></legend>
-              <div className="invite-modal__role-list">
-                {INVITE_ROLES.map(r => (
-                  <label
-                    key={r.value}
-                    className={`invite-modal__role-option${role === r.value ? ' invite-modal__role-option--active' : ''}`}
-                  >
-                    <input
-                      type="radio" name="invite-role" value={r.value}
-                      checked={role === r.value}
-                      onChange={() => setRole(r.value)}
-                      className="invite-modal__role-radio"
-                    />
-                    <div>
-                      <div className="invite-modal__role-label">{r.label}</div>
-                      <div className="invite-modal__role-desc">{r.desc}</div>
-                    </div>
-                  </label>
-                ))}
+          <form className="modal__form" onSubmit={handleCreate}>
+            <div className="modal__body">
+              <div className="form-group invite-modal__field">
+                <label className="form-group__label" htmlFor="invite-email">Email address <span className="invite-modal__required">*</span></label>
+                <input
+                  className="form-group__input"
+                  type="email"
+                  id="invite-email"
+                  required
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  placeholder="colleague@timeflow.com"
+                  autoFocus
+                />
               </div>
-            </fieldset>
 
-            <div className="form-group invite-modal__field--lg">
-              <label className="form-group__label" htmlFor="invite-department">Department <span className="invite-modal__required">*</span></label>
-              <select
-                className="form-group__select"
-                id="invite-department"
-                value={dept}
-                onChange={e => setDept(e.target.value)}
-              >
-                {ROLE_DEPTS.map(d => <option key={d}>{d}</option>)}
-              </select>
+              <fieldset className="form-group invite-modal__fieldset">
+                <legend className="form-group__label">Role <span className="invite-modal__required">*</span></legend>
+                <div className="invite-modal__role-list">
+                  {INVITE_ROLES.map(r => (
+                    <label
+                      key={r.value}
+                      className={`invite-modal__role-option${role === r.value ? ' invite-modal__role-option--active' : ''}`}
+                    >
+                      <input
+                        type="radio" name="invite-role" value={r.value}
+                        checked={role === r.value}
+                        onChange={() => setRole(r.value)}
+                        className="invite-modal__role-radio"
+                      />
+                      <div>
+                        <div className="invite-modal__role-label">{r.label}</div>
+                        <div className="invite-modal__role-desc">{r.desc}</div>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <div className="form-group invite-modal__field--lg">
+                <label className="form-group__label" htmlFor="invite-department">Department <span className="invite-modal__required">*</span></label>
+                <select
+                  className="form-group__select"
+                  id="invite-department"
+                  value={dept}
+                  onChange={e => setDept(e.target.value)}
+                >
+                  {ROLE_DEPTS.map(d => <option key={d}>{d}</option>)}
+                </select>
+              </div>
+
+              {error && (
+                <p role="alert" className="invite-modal__error">{error}</p>
+              )}
             </div>
 
-            {error && (
-              <p role="alert" className="invite-modal__error">{error}</p>
-            )}
-
-            <div className="invite-modal__actions">
+            <div className="modal__footer invite-modal__actions">
               <button
                 type="button" onClick={onClose}
-                className="invite-modal__btn-secondary"
+                className="btn btn--secondary"
               >Cancel</button>
               <button
                 type="submit"
                 disabled={loading}
-                className="invite-modal__btn-submit"
+                className="btn btn--primary"
               >
                 {loading ? 'Creating link…' : (
-                  <><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M13 4l-5 5-2-2M8 14A6 6 0 108 2"/></svg>Generate Invite Link</>
+                  <><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M13 4l-5 5-2-2M8 14A6 6 0 108 2"/></svg> Generate Invite Link</>
                 )}
               </button>
             </div>
           </form>
         )}
       </section>
-    </div>
+    </div>,
+    document.body
   );
 };
 
