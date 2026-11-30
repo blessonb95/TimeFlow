@@ -261,7 +261,9 @@ const EmployeeDashboard: React.FC = () => {
 			"Dashboard Analytics Card Refactor (2.5h) • Sprint Retro & Planning (1.5h)",
 	};
 	const currentWorkday = weekHours[defaultDayIdx] || activeDay;
-	const currentDayName = currentWorkday.fullDay || "Friday";
+	const currentDayName = new Date().toLocaleDateString("en-US", {
+		weekday: "long",
+	});
 	const currentDayShortLabel = currentWorkday.shortDateLabel || "Fri, Nov 6";
 	const currentDayHours = Number(currentWorkday.hours ?? todayHours ?? 4.0);
 	const currentDayProgress = Math.min(
