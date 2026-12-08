@@ -89,7 +89,7 @@ const DashboardQuickActions: React.FC<{ pendingCount?: number }> = ({ pendingCou
 						fill="none"
 						stroke="currentColor"
 						strokeWidth="1.5"
-					>
+					aria-hidden="true">
 						<path d="M14 4L6 12l-4-4" />
 						<rect x="1.5" y="1.5" width="13" height="13" rx="2" />
 					</svg>
@@ -106,7 +106,7 @@ const DashboardQuickActions: React.FC<{ pendingCount?: number }> = ({ pendingCou
 						fill="none"
 						stroke="currentColor"
 						strokeWidth="1.5"
-					>
+					aria-hidden="true">
 						<path d="M4 14V8m4 6V2m4 12V5" />
 					</svg>
 				),
@@ -124,7 +124,7 @@ const DashboardQuickActions: React.FC<{ pendingCount?: number }> = ({ pendingCou
 					fill="none"
 					stroke="currentColor"
 					strokeWidth="1.5"
-				>
+				aria-hidden="true">
 					<path d="M1.5 4.5A1.5 1.5 0 013 3h3.5l1.5 1.5H13A1.5 1.5 0 0114.5 6v6A1.5 1.5 0 0113 13.5H3A1.5 1.5 0 011.5 12V4.5z" />
 				</svg>
 			),
@@ -140,7 +140,7 @@ const DashboardQuickActions: React.FC<{ pendingCount?: number }> = ({ pendingCou
 					fill="none"
 					stroke="currentColor"
 					strokeWidth="1.5"
-				>
+				aria-hidden="true">
 					<path d="M11 13v-1a3 3 0 00-3-3H5a3 3 0 00-3 3v1" />
 					<circle cx="6.5" cy="5" r="2.5" />
 				</svg>
@@ -157,7 +157,7 @@ const DashboardQuickActions: React.FC<{ pendingCount?: number }> = ({ pendingCou
 					fill="none"
 					stroke="currentColor"
 					strokeWidth="1.5"
-				>
+				aria-hidden="true">
 					<circle cx="8" cy="8" r="2.5" />
 					<path d="M8 1.5v1.2M8 13.3v1.2M1.5 8h1.2M13.3 8h1.2M3.4 3.4l.85.85M11.75 11.75l.85.85M3.4 12.6l.85-.85M11.75 4.25l.85-.85" />
 				</svg>
@@ -261,7 +261,9 @@ const EmployeeDashboard: React.FC = () => {
 			"Dashboard Analytics Card Refactor (2.5h) • Sprint Retro & Planning (1.5h)",
 	};
 	const currentWorkday = weekHours[defaultDayIdx] || activeDay;
-	const currentDayName = currentWorkday.fullDay || "Friday";
+	const currentDayName = new Date().toLocaleDateString("en-US", {
+		weekday: "long",
+	});
 	const currentDayShortLabel = currentWorkday.shortDateLabel || "Fri, Nov 6";
 	const currentDayHours = Number(currentWorkday.hours ?? todayHours ?? 4.0);
 	const currentDayProgress = Math.min(
@@ -1745,7 +1747,7 @@ const CEODashboard: React.FC = () => {
 							fill="none"
 							stroke="#d97706"
 							strokeWidth="1.8"
-						>
+						aria-hidden="true">
 							<path d="M8 1.5a5 5 0 015 5v2.5l1 2H2l1-2V6.5a5 5 0 015-5z" />
 							<path d="M6.5 13.5a1.5 1.5 0 003 0" />
 						</svg>
@@ -1787,7 +1789,7 @@ const CEODashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
 								<circle cx="9" cy="7" r="4" />
 							</svg>
@@ -1805,7 +1807,7 @@ const CEODashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
 							</svg>
 						),
@@ -1822,7 +1824,7 @@ const CEODashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
 								<polyline points="14 2 14 8 20 8" />
 							</svg>
@@ -1840,7 +1842,7 @@ const CEODashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
 								<polyline points="17 6 23 6 23 12" />
 							</svg>
@@ -2111,7 +2113,7 @@ const HRDashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
 								<circle cx="9" cy="7" r="4" />
 							</svg>
@@ -2129,7 +2131,7 @@ const HRDashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
 								<line x1="8" y1="21" x2="16" y2="21" />
 								<line x1="12" y1="17" x2="12" y2="21" />
@@ -2148,7 +2150,7 @@ const HRDashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
 								<polyline points="14 2 14 8 20 8" />
 							</svg>
@@ -2166,7 +2168,7 @@ const HRDashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
 								<polyline points="17 6 23 6 23 12" />
 							</svg>
@@ -2355,7 +2357,7 @@ const AdminDashboard: React.FC = () => {
 							fill="none"
 							stroke="currentColor"
 							strokeWidth="1.8"
-						>
+						aria-hidden="true">
 							<path d="M11 13v-1a3 3 0 00-3-3H5a3 3 0 00-3 3v1" />
 							<circle cx="6.5" cy="5" r="2.5" />
 						</svg>
@@ -2373,7 +2375,7 @@ const AdminDashboard: React.FC = () => {
 							fill="none"
 							stroke="currentColor"
 							strokeWidth="1.8"
-						>
+						aria-hidden="true">
 							<path d="M1.5 4.5A1.5 1.5 0 013 3h3.5l1.5 1.5H13A1.5 1.5 0 0114.5 6v6A1.5 1.5 0 0113 13.5H3A1.5 1.5 0 011.5 12V4.5z" />
 						</svg>
 						Manage Projects
@@ -2415,7 +2417,7 @@ const AdminDashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
 								<polyline points="22 4 12 14.01 9 11.01" />
 							</svg>
@@ -2433,7 +2435,7 @@ const AdminDashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
 								<circle cx="12" cy="7" r="4" />
 							</svg>
@@ -2451,7 +2453,7 @@ const AdminDashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
 							</svg>
 						),
@@ -2468,7 +2470,7 @@ const AdminDashboard: React.FC = () => {
 								fill="none"
 								stroke="currentColor"
 								strokeWidth="2"
-							>
+							aria-hidden="true">
 								<ellipse cx="12" cy="5" rx="9" ry="3" />
 								<path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
 								<path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
@@ -2550,7 +2552,7 @@ const AdminDashboard: React.FC = () => {
 															? { bg: "#fdf2f8", color: "#db2777" }
 															: roleName === "manager"
 																? { bg: "#eff6ff", color: "#2563eb" }
-																: { bg: "#f1f5f9", color: "#64748b" };
+																: { bg: "#f1f5f9", color: "#475569" };
 
 											return (
 												<tr key={row.user.id}>
@@ -2623,7 +2625,7 @@ const AdminDashboard: React.FC = () => {
 												fill="none"
 												stroke="currentColor"
 												strokeWidth="1.8"
-											>
+											aria-hidden="true">
 												<path d="M8 1.5A6.5 6.5 0 1014.5 8 6.5 6.5 0 008 1.5z" />
 												<path d="M8 4.5V8l2.5 1.5" />
 											</svg>

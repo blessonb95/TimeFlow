@@ -413,7 +413,7 @@ export const Settings: React.FC = () => {
 							fill="none"
 							stroke="currentColor"
 							strokeWidth="1.5"
-						>
+						aria-hidden="true">
 							<path d="M6 14H3a1.5 1.5 0 01-1.5-1.5v-9A1.5 1.5 0 013 2h3" />
 							<path d="M10.5 11l3.5-3-3.5-3M14 8H6" />
 						</svg>
@@ -438,7 +438,7 @@ export const Settings: React.FC = () => {
 					{showHints && (
 						<div className="settings__about-eggs">
 							<div className="settings__about-eggs-banner">
-								<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+								<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
 									<circle cx="8" cy="8" r="6.5" />
 									<path d="M8 7v4M8 5.5v.5" strokeLinecap="round" />
 								</svg>

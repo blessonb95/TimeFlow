@@ -185,7 +185,7 @@
 		}
 		&-hours {
 			font-size: 0.75rem;
-			color: #64748b;
+			color: #475569;
 			strong {
 				color: #0f172a;
 			}
@@ -231,7 +231,7 @@
 	}
 	&__employee-designation {
 		font-size: 0.75rem;
-		color: #64748b;
+		color: #475569;
 		font-weight: 400;
 	}
 	&__dept-cell-role {
@@ -267,7 +267,7 @@
 	&__empty-cell {
 		text-align: center;
 		padding: 1.5rem;
-		color: #6b7280;
+		color: #57606e;
 	}
 	&__card-grid {
 		margin-bottom: 1.5rem;
@@ -281,64 +281,36 @@
 }
 
 .invite-modal {
-	&__backdrop {
-		position: fixed;
-		inset: 0;
-		z-index: 1000;
-		background: rgba(0, 0, 0, 0.45);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		backdrop-filter: blur(3px);
-		padding: 1rem;
-	}
 	&__dialog {
-		background: @white;
-		border-radius: 16px;
-		padding: 2rem 2rem 1.75rem;
-		width: 100%;
-		max-width: 480px;
-		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
-		animation: slideUp 0.2s ease;
+		width: 30rem;
+		max-width: 92vw;
+		overflow: hidden;
 	}
 	&__header {
-		display: flex;
 		align-items: flex-start;
-		justify-content: space-between;
-		margin-bottom: 1.5rem;
+	}
+	&__header-left {
+		min-width: 0;
 	}
 	&__title-row {
 		display: flex;
 		align-items: center;
-		gap: 0.625rem;
-		margin-bottom: 0.25rem;
+		gap: 0.75rem;
 	}
 	&__icon {
-		width: 36px;
-		height: 36px;
-		border-radius: 10px;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 0.625rem;
 		background: #2563eb;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-	}
-	&__title {
-		font-size: 1.125rem;
-		font-weight: 700;
-		color: #0f172a;
-		margin: 0;
+		flex-shrink: 0;
 	}
 	&__subtitle {
 		font-size: 0.8125rem;
-		color: #64748b;
-		margin: 0;
-	}
-	&__close-btn {
-		background: none;
-		border: none;
-		cursor: pointer;
-		color: #64748b;
-		padding: 0.25rem;
+		color: #475569;
+		margin: 0.125rem 0 0;
 	}
 	&__success-banner {
 		background: #f0fdf4;
@@ -442,7 +414,7 @@
 		}
 	}
 	&__required {
-		color: #ef4444;
+		color: #b91c1c;
 	}
 	&__fieldset {
 		margin-bottom: 1rem;
@@ -479,11 +451,11 @@
 	}
 	&__role-desc {
 		font-size: 0.75rem;
-		color: #64748b;
+		color: #475569;
 		margin-top: 0.0625rem;
 	}
 	&__error {
-		color: #ef4444;
+		color: #b91c1c;
 		font-size: 0.8125rem;
 		margin-bottom: 0.75rem;
 	}

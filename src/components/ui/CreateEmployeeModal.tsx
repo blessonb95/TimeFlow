@@ -68,7 +68,7 @@ export const CreateEmployeeModal: React.FC<CreateEmployeeModalProps> = ({ onClos
     if (!message) return null;
     return (
       <div className="modal__field-error">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
           <circle cx="8" cy="8" r="6.25" />
           <path d="M8 5v3.5M8 11h.01" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -86,7 +86,7 @@ export const CreateEmployeeModal: React.FC<CreateEmployeeModalProps> = ({ onClos
             <span id="employee-modal-help" className="sr-only">Enter the employee profile and role details.</span>
           </div>
           <button type="button" className="modal__header-close" onClick={onClose} aria-label="Close add employee dialog">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <path d="M3 3l10 10M13 3L3 13" />
             </svg>
           </button>

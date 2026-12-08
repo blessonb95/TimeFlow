@@ -405,7 +405,7 @@ export const DashboardWeeklySummaryModal: React.FC<DashboardWeeklySummaryModalPr
                   >
                     {!isUser && (
                       <div className="dashboard-summary-modal__avatar" aria-hidden="true">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                           <path
                             d="M12 2C12 7.52 7.52 12 2 12C7.52 12 12 16.48 12 22C12 16.48 16.48 12 22 12C16.48 12 12 7.52 12 2Z"
                             fill="#2563eb"
@@ -531,7 +531,7 @@ export const DashboardWeeklySummaryModal: React.FC<DashboardWeeklySummaryModalPr
               {isLoading && (
                 <div className="dashboard-summary-modal__msg-row dashboard-summary-modal__msg-row--assistant">
                   <div className="dashboard-summary-modal__avatar" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path
                         d="M12 2C12 7.52 7.52 12 2 12C7.52 12 12 16.48 12 22C12 16.48 16.48 12 22 12C16.48 12 12 7.52 12 2Z"
                         fill="#2563eb"

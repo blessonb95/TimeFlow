@@ -51,7 +51,7 @@ export const SparkleButton: React.FC<SparkleButtonProps> = ({ onOpenSearch }) =>
           viewBox="0 0 24 24"
           fill="currentColor"
           className={`sparkle-btn__icon${showTooltip ? ' sparkle-btn__icon--hover' : ''}`}
-        >
+        aria-hidden="true">
           <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2Z" />
         </svg>
       </button>

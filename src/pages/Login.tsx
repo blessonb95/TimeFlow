@@ -18,7 +18,7 @@ const FEATURES: FeatureItem[] = [
 				fill="none"
 				stroke="currentColor"
 				strokeWidth="1.5"
-			>
+			aria-hidden="true">
 				<circle cx="8" cy="8" r="6" />
 				<path d="M8 5v3l2 2" />
 			</svg>
@@ -32,7 +32,7 @@ const FEATURES: FeatureItem[] = [
 				fill="none"
 				stroke="currentColor"
 				strokeWidth="1.5"
-			>
+			aria-hidden="true">
 				<path d="M2 4.5A1.5 1.5 0 013.5 3h3l1.5 1.5h4.5A1.5 1.5 0 0114 6v5.5A1.5 1.5 0 0112.5 13h-9A1.5 1.5 0 012 11.5v-7z" />
 			</svg>
 		),
@@ -45,7 +45,7 @@ const FEATURES: FeatureItem[] = [
 				fill="none"
 				stroke="currentColor"
 				strokeWidth="1.5"
-			>
+			aria-hidden="true">
 				<path d="M9 2.5H4a1.5 1.5 0 00-1.5 1.5v8A1.5 1.5 0 004 13.5h8a1.5 1.5 0 001.5-1.5V7" />
 				<path d="M6 8l2 2 4.5-4.5" />
 			</svg>
@@ -59,7 +59,7 @@ const FEATURES: FeatureItem[] = [
 				fill="none"
 				stroke="currentColor"
 				strokeWidth="1.5"
-			>
+			aria-hidden="true">
 				<path d="M3 13v-5M8 13V5M13 13v-3" />
 			</svg>
 		),
@@ -254,7 +254,7 @@ export const Login: React.FC = () => {
 												fill="none"
 												stroke="currentColor"
 												strokeWidth="1.5"
-											>
+											aria-hidden="true">
 												<path d="M1 8s3-5 7-5 7 5 7 5-3 5-7 5-7-5-7-5z" />
 												<circle cx="8" cy="8" r="2" />
 												<line x1="2" y1="2" x2="14" y2="14" />
@@ -265,7 +265,7 @@ export const Login: React.FC = () => {
 												fill="none"
 												stroke="currentColor"
 												strokeWidth="1.5"
-											>
+											aria-hidden="true">
 												<path d="M1 8s3-5 7-5 7 5 7 5-3 5-7 5-7-5-7-5z" />
 												<circle cx="8" cy="8" r="2" />
 											</svg>
@@ -330,7 +330,7 @@ export const Login: React.FC = () => {
 											className="auth-page__btn-spinner"
 											viewBox="0 0 24 24"
 											fill="none"
-										>
+										aria-hidden="true">
 											<circle
 												cx="12"
 												cy="12"
@@ -371,7 +371,7 @@ export const Login: React.FC = () => {
 								strokeWidth="1.8"
 								strokeLinecap="round"
 								strokeLinejoin="round"
-							>
+							aria-hidden="true">
 								<circle cx="10" cy="7" r="4" />
 								<path d="M3 18c0-3.5 3.5-5.5 7-5.5s7 2 7 5.5" />
 							</svg>

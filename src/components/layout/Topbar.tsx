@@ -126,7 +126,7 @@ export const Topbar: React.FC = () => {
 						strokeWidth="2"
 						width="20"
 						height="20"
-					>
+					aria-hidden="true">
 						<path d="M4 6h16M4 12h16M4 18h16" />
 					</svg>
 				</button>
@@ -142,7 +142,7 @@ export const Topbar: React.FC = () => {
 						fill="none"
 						stroke="currentColor"
 						strokeWidth="1.5"
-					>
+					aria-hidden="true">
 						<circle cx="6.5" cy="6.5" r="4.5" />
 						<path d="M10.5 10.5L14 14" />
 					</svg>
@@ -252,7 +252,7 @@ export const Topbar: React.FC = () => {
 							fill="none"
 							stroke="currentColor"
 							strokeWidth="1.5"
-						>
+						aria-hidden="true">
 							<path d="M8 1.5a5 5 0 015 5v2.5l1 2H2l1-2V6.5a5 5 0 015-5z" />
 							<path d="M6.5 13.5a1.5 1.5 0 003 0" />
 						</svg>
@@ -332,7 +332,7 @@ export const Topbar: React.FC = () => {
 						strokeWidth="1.5"
 						width="16"
 						height="16"
-					>
+					aria-hidden="true">
 						<path d="M6 14H3a1.5 1.5 0 01-1.5-1.5v-9A1.5 1.5 0 013 2h3" />
 						<path d="M10.5 11l3.5-3-3.5-3M14 8H6" />
 					</svg>

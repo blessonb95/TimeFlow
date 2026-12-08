@@ -144,7 +144,7 @@ export const EditProjectModal: React.FC<EditProjectModalProps> = ({
 					fill="none"
 					stroke="currentColor"
 					strokeWidth="1.5"
-				>
+				aria-hidden="true">
 					<circle cx="8" cy="8" r="6.25" />
 					<path
 						d="M8 5v3.5M8 11h.01"
@@ -181,7 +181,7 @@ export const EditProjectModal: React.FC<EditProjectModalProps> = ({
 							fill="none"
 							stroke="currentColor"
 							strokeWidth="1.5"
-						>
+						aria-hidden="true">
 							<path d="M3 3l10 10M13 3L3 13" />
 						</svg>
 					</button>

@@ -350,7 +350,7 @@ export const WorkLogs: React.FC = () => {
                     title={dateMode === 'day' ? 'Previous day' : 'Previous week'}
                     aria-label={dateMode === 'day' ? 'Previous day' : 'Previous week'}
                   >
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10 12l-4-4 4-4"/></svg>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 12l-4-4 4-4"/></svg>
                   </button>
 
                   {dateMode === 'day' ? (
@@ -376,7 +376,7 @@ export const WorkLogs: React.FC = () => {
                     title={dateMode === 'day' ? 'Next day' : 'Next week'}
                     aria-label={dateMode === 'day' ? 'Next day' : 'Next week'}
                   >
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 12l4-4-4-4"/></svg>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 12l4-4-4-4"/></svg>
                   </button>
                 </div>
                 {view === 'list' && (
@@ -416,7 +416,7 @@ export const WorkLogs: React.FC = () => {
               
               {/* Circular Progress Indicator */}
               <div className="worklogs__circular-ring">
-                <svg width="60" height="60" viewBox="0 0 60 60">
+                <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
                   <circle className="worklogs__circular-track" cx="30" cy="30" r="25" stroke="#f1f5f9" strokeWidth="6" fill="none" />
                   <circle
                     className={`worklogs__circular-progress${isOver ? ' worklogs__circular-progress--over' : ''}`}
@@ -612,7 +612,7 @@ export const WorkLogs: React.FC = () => {
       <div className="worklogs__toolbar">
         {/* Search on Left */}
         <div className="worklogs__search">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5L14 14"/>
           </svg>
           <input aria-label="Search tasks and tickets" type="search" placeholder="Search tasks, tickets..." value={search} onChange={e => setSearch(e.target.value)} />
@@ -652,7 +652,7 @@ export const WorkLogs: React.FC = () => {
             disabled={submitWeekMutation.isPending || isSubmitBlockedByOffline || isSubmitBlockedByUnsynced}
             title={submitBlockReason || 'Submit this week’s timesheet for manager approval'}
           >
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <path d="M14 2L2 7l4 2 2 4 6-11z"/><path d="M6 9l3 3"/>
             </svg>
             {submitWeekMutation.isPending
@@ -746,7 +746,7 @@ export const WorkLogs: React.FC = () => {
                       aria-label={`View description for ${log.taskName}`}
                       title="View task description"
                     >
-                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M1 8s3-4.5 7-4.5 7 4.5 7 4.5-3 4.5-7 4.5-7-4.5-7-4.5z" />
                         <circle cx="8" cy="8" r="2" />
                       </svg>
@@ -801,7 +801,7 @@ export const WorkLogs: React.FC = () => {
                         aria-label={`Edit ${log.taskName}`}
                         title="Edit timesheet entry"
                       >
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M11.06 1.94a1.5 1.5 0 0 1 2.12 2.12L4.5 12.73 1.5 13.5l.77-3L11.06 1.94z" />
                         </svg>
                       </button>
@@ -827,7 +827,7 @@ export const WorkLogs: React.FC = () => {
                         }}
                         title="Delete timesheet entry"
                       >
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M2.5 4h11" />
                           <path d="M5.5 4V2.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V4" />
                           <path d="M3.5 4l.8 9.2a1.5 1.5 0 0 0 1.5 1.3h4.4a1.5 1.5 0 0 0 1.5-1.3L12.5 4" />

@@ -77,7 +77,14 @@ export const LineChart: React.FC<{
 
   return (
     <div className="tf-chart">
-      <svg width="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="tf-chart__svg tf-chart__svg--visible">
+      <svg
+        width="100%"
+        viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="xMidYMid meet"
+        className="tf-chart__svg tf-chart__svg--visible"
+        role="img"
+        aria-label={`Line chart${yLabel ? ` (${yLabel})` : ''}: ${data.map(d => `${d.label} ${d.value}`).join(', ')}`}
+      >
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={color} stopOpacity="0.2" />
@@ -190,7 +197,14 @@ export const BarChart: React.FC<{
   const barW = Math.min(56, slotW * 0.55);
 
   return (
-    <svg width="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="tf-chart__svg">
+    <svg
+      width="100%"
+      viewBox={`0 0 ${W} ${H}`}
+      preserveAspectRatio="xMidYMid meet"
+      className="tf-chart__svg"
+      role="img"
+      aria-label={`Bar chart: ${data.map(d => `${d.label} ${showPercent ? `${d.value}%` : d.value}`).join(', ')}`}
+    >
       <defs>
         {data.map((d, i) => (
           <linearGradient key={i} id={`bG${i}`} x1="0" y1="0" x2="0" y2="1">
@@ -293,7 +307,14 @@ export const GroupedBarChart: React.FC<{
   const legY = H - 10;
 
   return (
-    <svg width="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="tf-chart__svg">
+    <svg
+      width="100%"
+      viewBox={`0 0 ${W} ${H}`}
+      preserveAspectRatio="xMidYMid meet"
+      className="tf-chart__svg"
+      role="img"
+      aria-label={`Grouped bar chart comparing ${labelA} and ${labelB}: ${data.map(d => `${d.label} (${labelA} ${d.a}, ${labelB} ${d.b})`).join(', ')}`}
+    >
       <defs>
         <linearGradient id="gbA" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={colorA} stopOpacity="1" />
