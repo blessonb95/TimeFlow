@@ -31,7 +31,7 @@ export const NotFound: React.FC = () => {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-            >
+            aria-hidden="true">
               <circle cx="12" cy="12" r="10" />
               <polyline points="12 6 12 12 14 14" />
               <path d="M16 16l3 3" />
@@ -48,7 +48,7 @@ export const NotFound: React.FC = () => {
         {/* Action Buttons */}
         <div className="not-found-actions">
           <Link to={authToken ? '/dashboard' : '/login'} className="btn not-found-btn--primary">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <rect x="2" y="2" width="5" height="5" rx="1" />
               <rect x="9" y="2" width="5" height="5" rx="1" />
               <rect x="2" y="9" width="5" height="5" rx="1" />
@@ -62,7 +62,7 @@ export const NotFound: React.FC = () => {
             className="btn not-found-btn--secondary"
             onClick={handleGoBack}
           >
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M10 13L5 8l5-5" />
             </svg>
             <span>Go Back</span>

@@ -20,31 +20,31 @@ export const SearchModal: React.FC<SearchModalProps> = ({ onClose }) => {
     {
       label: 'Go to Dashboard',
       category: 'Page',
-      icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>,
+      icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>,
       action: () => { navigate('/'); onClose(); }
     },
     {
       label: 'Log Time Today / Work Logs',
       category: 'Action',
-      icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 2"/></svg>,
+      icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 2"/></svg>,
       action: () => { navigate('/work-logs'); onClose(); }
     },
     {
       label: 'View All Projects',
       category: 'Projects',
-      icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M1.5 4.5A1.5 1.5 0 013 3h3.5l1.5 1.5H13A1.5 1.5 0 0114.5 6v6A1.5 1.5 0 0113 13.5H3A1.5 1.5 0 011.5 12V4.5z"/></svg>,
+      icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M1.5 4.5A1.5 1.5 0 013 3h3.5l1.5 1.5H13A1.5 1.5 0 0114.5 6v6A1.5 1.5 0 0113 13.5H3A1.5 1.5 0 011.5 12V4.5z"/></svg>,
       action: () => { navigate('/projects'); onClose(); }
     },
     {
       label: 'Reports & Analytics Export Center',
       category: 'Reports',
-      icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 14V8m4 6V2m4 12V5"/></svg>,
+      icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 14V8m4 6V2m4 12V5"/></svg>,
       action: () => { navigate('/reports'); onClose(); }
     },
     {
       label: 'Account & Profile Settings',
       category: 'Settings',
-      icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5v1.2M8 13.3v1.2M1.5 8h1.2M13.3 8h1.2M3.4 3.4l.85.85M11.75 11.75l.85.85M3.4 12.6l.85-.85M11.75 4.25l.85-.85"/></svg>,
+      icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5v1.2M8 13.3v1.2M1.5 8h1.2M13.3 8h1.2M3.4 3.4l.85.85M11.75 11.75l.85.85M3.4 12.6l.85-.85M11.75 4.25l.85-.85"/></svg>,
       action: () => { navigate('/settings'); onClose(); }
     }
   ];
@@ -79,7 +79,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ onClose }) => {
         <div className="search-modal-overlay" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
           <section ref={dialogRef} className="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" tabIndex={-1}>
             <div className="search-modal__header">
-              <svg viewBox="0 0 16 16" fill="none" stroke="#6b7280" strokeWidth="1.5" width="18" height="18">
+              <svg viewBox="0 0 16 16" fill="none" stroke="#6b7280" strokeWidth="1.5" width="18" height="18" aria-hidden="true">
                 <circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5L14 14"/>
               </svg>
               <input
@@ -117,7 +117,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ onClose }) => {
                   >
                     <div className="search-modal__item-icon">{item.icon}</div>
                     <span className="search-modal__item-label">{item.label}</span>
-                    <svg className="search-modal__item-arrow" viewBox="0 0 16 16" fill="none" stroke="#6b7280" strokeWidth="1.5"><path d="M6 12l4-4-4-4"/></svg>
+                    <svg className="search-modal__item-arrow" viewBox="0 0 16 16" fill="none" stroke="#6b7280" strokeWidth="1.5" aria-hidden="true"><path d="M6 12l4-4-4-4"/></svg>
                   </button>
                 ))
               )}

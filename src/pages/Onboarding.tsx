@@ -5,7 +5,7 @@ const TOTAL_STEPS = 4;
 
 // ─── SVG Icon helpers ──────────────────────────────────────────────────────────
 const Icon = ({ children, ...props }: React.SVGProps<SVGSVGElement> & { children: React.ReactNode }) => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...props}>{children}</svg>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...props} aria-hidden="true">{children}</svg>
 );
 
 const icons = {
@@ -78,7 +78,7 @@ const NAV_ITEMS = [
   {
     label: 'Dashboard',
     icon: (
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <rect x="2" y="2" width="5" height="5" rx="1" />
         <rect x="9" y="2" width="5" height="5" rx="1" />
         <rect x="2" y="9" width="5" height="5" rx="1" />
@@ -89,7 +89,7 @@ const NAV_ITEMS = [
   {
     label: 'Work Logs',
     icon: (
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <circle cx="8" cy="8" r="6" />
         <path d="M8 5v3l2 2" />
       </svg>
@@ -98,7 +98,7 @@ const NAV_ITEMS = [
   {
     label: 'Projects',
     icon: (
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d="M2 4.5A1.5 1.5 0 013.5 3h3l1.5 1.5h4.5A1.5 1.5 0 0114 6v5.5A1.5 1.5 0 0112.5 13h-9A1.5 1.5 0 012 11.5v-7z" />
       </svg>
     ),
@@ -106,7 +106,7 @@ const NAV_ITEMS = [
   {
     label: 'Approvals',
     icon: (
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d="M9 2.5H4a1.5 1.5 0 00-1.5 1.5v8A1.5 1.5 0 004 13.5h8a1.5 1.5 0 001.5-1.5V7" />
         <path d="M6 8l2 2 4.5-4.5" />
       </svg>
@@ -115,7 +115,7 @@ const NAV_ITEMS = [
   {
     label: 'Reports',
     icon: (
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d="M3 13v-5M8 13V5M13 13v-3" />
       </svg>
     ),
@@ -148,22 +148,22 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
       <div className="onboarding__welcome">
         <div className="onboarding__avatar-cluster">
           <div className="onboarding__avatar-bubble">
-            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <circle cx="8" cy="6" r="3" /><path d="M2 14c0-2.5 2.5-4 6-4s6 1.5 6 4" />
             </svg>
           </div>
           <div className="onboarding__avatar-bubble">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <circle cx="8" cy="6" r="3" /><path d="M2 14c0-2.5 2.5-4 6-4s6 1.5 6 4" />
             </svg>
           </div>
           <div className="onboarding__avatar-bubble">
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <circle cx="8" cy="6" r="3" /><path d="M2 14c0-2.5 2.5-4 6-4s6 1.5 6 4" />
             </svg>
           </div>
           <div className="onboarding__avatar-bubble">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <circle cx="8" cy="6" r="3" /><path d="M2 14c0-2.5 2.5-4 6-4s6 1.5 6 4" />
             </svg>
           </div>
@@ -183,7 +183,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
         {/* Sidebar Preview */}
         <div className="onboarding__role-sidebar">
           <div className="onboarding__role-sidebar-logo">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <path d="M10 3L2 7l8 4 8-4-8-4zM2 11l8 4 8-4M2 15l8 4 8-4" />
             </svg>
             <span>TimeFlow</span>
@@ -247,7 +247,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
         <div className="onboarding__tour-grid">
           <div className="onboarding__tour-card">
             <div className="onboarding__tour-card-icon onboarding__tour-card-icon--blue">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" />
               </svg>
             </div>
@@ -259,7 +259,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
 
           <div className="onboarding__tour-card">
             <div className="onboarding__tour-card-icon onboarding__tour-card-icon--green">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2v-4M9 21H5a2 2 0 01-2-2v-4" />
                 <path d="M14 10l-2 2 2 2" />
               </svg>
@@ -272,7 +272,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
 
           <div className="onboarding__tour-card">
             <div className="onboarding__tour-card-icon onboarding__tour-card-icon--purple">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M4 20V10M10 20V4M16 20v-6M22 20v-2" strokeLinecap="round" />
               </svg>
             </div>
@@ -284,7 +284,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
 
           <div className="onboarding__tour-card">
             <div className="onboarding__tour-card-icon onboarding__tour-card-icon--orange">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
                 <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
@@ -305,7 +305,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
     <div className="onboarding__step" key="done">
       <div className="onboarding__done">
         <div className="onboarding__done-check">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
             <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
@@ -316,7 +316,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
         <div className="onboarding__done-features">
           <div className="onboarding__done-feature">
             <div className="onboarding__done-feature-icon onboarding__done-feature-icon--blue">
-              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="8" cy="8" r="6" /><path d="M8 5v3l2 2" />
               </svg>
             </div>
@@ -325,7 +325,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
           </div>
           <div className="onboarding__done-feature">
             <div className="onboarding__done-feature-icon onboarding__done-feature-icon--green">
-              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M10 2H6a1 1 0 00-1 1v1h6V3a1 1 0 00-1-1z" /><rect x="3" y="4" width="10" height="10" rx="1" /><path d="M6 8h4M6 10.5h3" />
               </svg>
             </div>
@@ -334,7 +334,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
           </div>
           <div className="onboarding__done-feature">
             <div className="onboarding__done-feature-icon onboarding__done-feature-icon--purple">
-              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#7c3aed" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#7c3aed" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 13v-4M7 13V6M11 13V4" /><path d="M1 13h14" />
               </svg>
             </div>
@@ -391,7 +391,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
                 type="button"
               >
                 {step === 0 ? "Let's Go" : 'Next'}
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M6 3l5 5-5 5" />
                 </svg>
               </button>
@@ -402,7 +402,7 @@ export const Onboarding: React.FC<{ onComplete: () => void }> = ({ onComplete })
                 type="button"
               >
                 Go to Dashboard
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" />
                 </svg>
               </button>

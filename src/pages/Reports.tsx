@@ -43,7 +43,7 @@ const DocIcon = () => (
 		strokeWidth="1.4"
 		width="18"
 		height="18"
-	>
+	aria-hidden="true">
 		<path d="M3.5 2A1.5 1.5 0 015 0.5h4l4 4V14A1.5 1.5 0 0111.5 15.5h-7A1.5 1.5 0 013 14V2z" />
 		<path d="M9 0.5V5h4.5" />
 	</svg>
@@ -51,12 +51,12 @@ const DocIcon = () => (
 
 const healthBadge = (h: string) => {
 	if (h === "On Track")
-		return { bg: "#dcfce7", color: "#16a34a", border: "#22c55e" };
+		return { bg: "#dcfce7", color: "#15803d", border: "#22c55e" };
 	if (h === "At Risk")
-		return { bg: "#ffedd5", color: "#ea580c", border: "#f97316" };
+		return { bg: "#ffedd5", color: "#c2410c", border: "#f97316" };
 	if (h === "Over Budget")
-		return { bg: "#fee2e2", color: "#dc2626", border: "#ef4444" };
-	return { bg: "#f3f4f6", color: "#6b7280", border: "#d1d5db" };
+		return { bg: "#fee2e2", color: "#b91c1c", border: "#ef4444" };
+	return { bg: "#f3f4f6", color: "#57606e", border: "#d1d5db" };
 };
 
 const escapeHtml = (value: unknown) =>
@@ -473,17 +473,17 @@ export const Reports: React.FC = () => {
         .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #e5e7eb; }
         .logo { font-size: 20px; font-weight: 800; color: #6366f1; letter-spacing: -0.5px; }
         .logo span { color: #111827; }
-        .meta { font-size: 11px; color: #6b7280; text-align: right; line-height: 1.6; }
+        .meta { font-size: 11px; color: #57606e; text-align: right; line-height: 1.6; }
         .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.75rem;}
         .summary-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 0.875rem 1rem;}
-        .summary-card .label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin-bottom: 6px; }
+        .summary-card .label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #57606e; margin-bottom: 6px; }
         .summary-card .value { font-size: 22px; font-weight: 800; color: #111827; }
         .section-title { font-size: 14px; font-weight: 700; color: #111827; margin: 1.5rem 0 0.75rem; padding-bottom: 0.375rem; border-bottom: 0.0625rem solid #e5e7eb;}
         table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px; }
-        th { background: #f3f4f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; padding: 0.5625rem 0.75rem; text-align: left; border-bottom: 0.0625rem solid #e5e7eb;}
+        th { background: #f3f4f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #57606e; padding: 0.5625rem 0.75rem; text-align: left; border-bottom: 0.0625rem solid #e5e7eb;}
         td { padding: 0.625rem 0.75rem; border-bottom: 0.0625rem solid #f9fafb; color: #374151; vertical-align: middle;}
         tr:last-child td { border-bottom: none; }
-        .footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid #e5e7eb; font-size: 11px; color: #6b7280; display: flex; justify-content: space-between; }
+        .footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid #e5e7eb; font-size: 11px; color: #57606e; display: flex; justify-content: space-between; }
         .page-break { page-break-before: always; padding-top: 32px; }
         @media print { body { padding: 1.25rem;} @page { margin: 1cm; size: A4;} }`;
 
@@ -496,7 +496,7 @@ export const Reports: React.FC = () => {
       <!-- PAGE 1: SUMMARY -->
       <div class="header">
         <div><div class="logo">TimeFlow</div>
-          <div style="font-size:12px;color:#6b7280;margin-top:4px">Timesheet Summary Report</div></div>
+          <div style="font-size:12px;color:#57606e;margin-top:4px">Timesheet Summary Report</div></div>
         <div class="meta"><div>Generated: ${generatedAt}</div>
           <div style="font-size:13px;font-weight:600;color:#4b5563;margin-top:2px">Period: ${fmtDate(exportFrom)} — ${fmtDate(exportTo)}</div></div>
       </div>
@@ -511,14 +511,14 @@ export const Reports: React.FC = () => {
         <thead><tr><th scope="col">Employee</th><th scope="col">Department</th><th scope="col">Designation</th>
           <th scope="col" style="text-align:center">Total Hours</th><th scope="col" style="text-align:center">Projects</th>
           <th scope="col" style="text-align:center">Utilization</th></tr></thead>
-        <tbody>${empRows || '<tr><td colspan="6" style="text-align:center;color:#6b7280;padding: 1.25rem">No employee data</td></tr>'}</tbody>
+        <tbody>${empRows || '<tr><td colspan="6" style="text-align:center;color:#57606e;padding: 1.25rem">No employee data</td></tr>'}</tbody>
       </table>
       <div class="section-title">Project Profitability</div>
       <table>
         <thead><tr><th scope="col">Project</th><th scope="col" style="text-align:center">Budgeted</th>
           <th scope="col" style="text-align:center">Logged</th><th scope="col" style="text-align:center">Remaining</th>
           <th scope="col" style="text-align:center">Health</th></tr></thead>
-        <tbody>${projRows || '<tr><td colspan="5" style="text-align:center;color:#6b7280;padding: 1.25rem">No project data</td></tr>'}</tbody>
+        <tbody>${projRows || '<tr><td colspan="5" style="text-align:center;color:#57606e;padding: 1.25rem">No project data</td></tr>'}</tbody>
       </table>
       <div class="footer">
         <span>TimeFlow — Timesheet Management Platform</span>
@@ -529,12 +529,12 @@ export const Reports: React.FC = () => {
       <div class="page-break">
         <div class="header">
           <div><div class="logo">TimeFlow</div>
-            <div style="font-size:12px;color:#6b7280;margin-top:4px">Detailed Timesheet Report</div></div>
+            <div style="font-size:12px;color:#57606e;margin-top:4px">Detailed Timesheet Report</div></div>
           <div class="meta"><div>Generated: ${generatedAt}</div>
             <div style="font-size:13px;font-weight:600;color:#4b5563;margin-top:2px">Period: ${fmtDate(exportFrom)} — ${fmtDate(exportTo)}</div></div>
         </div>
         <div class="section-title" style="margin-top:0">Per-Employee Daily Timesheet</div>
-        ${detailSections || '<p style="color:#6b7280;text-align:center;padding: 2.5rem 0">No detailed timesheet data for this period.</p>'}
+        ${detailSections || '<p style="color:#57606e;text-align:center;padding: 2.5rem 0">No detailed timesheet data for this period.</p>'}
         <div class="footer">
           <span>TimeFlow — Timesheet Management Platform</span>
           <span>Page 2 of 2</span>
@@ -611,7 +611,7 @@ export const Reports: React.FC = () => {
 					strokeWidth="1.5"
 					width="14"
 					height="14"
-				>
+				aria-hidden="true">
 					<path d="M1 12 L5 7 L9 9 L14 3" />
 				</svg>
 			),
@@ -627,7 +627,7 @@ export const Reports: React.FC = () => {
 					strokeWidth="1.5"
 					width="14"
 					height="14"
-				>
+				aria-hidden="true">
 					<path d="M4 14V8m4 6V2m4 12V5" />
 				</svg>
 			),
@@ -643,7 +643,7 @@ export const Reports: React.FC = () => {
 					strokeWidth="1.5"
 					width="14"
 					height="14"
-				>
+				aria-hidden="true">
 					<path d="M1.5 4.5A1.5 1.5 0 013 3h3.5l1.5 1.5H13A1.5 1.5 0 0114.5 6v6A1.5 1.5 0 0113 13.5H3A1.5 1.5 0 011.5 12V4.5z" />
 				</svg>
 			),
@@ -659,7 +659,7 @@ export const Reports: React.FC = () => {
 					strokeWidth="1.5"
 					width="14"
 					height="14"
-				>
+				aria-hidden="true">
 					<path d="M8 2v8M4 8l4 4 4-4" />
 					<path d="M2 14h12" />
 				</svg>
@@ -800,7 +800,7 @@ export const Reports: React.FC = () => {
 									fill="none"
 									stroke="#6b7280"
 									strokeWidth="1.5"
-								>
+								aria-hidden="true">
 									<circle cx="8" cy="8" r="6.5" />
 									<path d="M8 7.5v3M8 5.5h.01" />
 								</svg>
@@ -824,7 +824,7 @@ export const Reports: React.FC = () => {
 									fill="none"
 									stroke="#6b7280"
 									strokeWidth="1.5"
-								>
+								aria-hidden="true">
 									<circle cx="8" cy="8" r="6.5" />
 									<path d="M8 7.5v3M8 5.5h.01" />
 								</svg>
@@ -848,7 +848,7 @@ export const Reports: React.FC = () => {
 									fill="none"
 									stroke="#6b7280"
 									strokeWidth="1.5"
-								>
+								aria-hidden="true">
 									<circle cx="8" cy="8" r="6.5" />
 									<path d="M8 7.5v3M8 5.5h.01" />
 								</svg>
@@ -998,7 +998,7 @@ export const Reports: React.FC = () => {
 									fill="none"
 									stroke="#6b7280"
 									strokeWidth="1.5"
-								>
+								aria-hidden="true">
 									<path d="M4 14V8m4 6V2m4 12V5" />
 								</svg>
 							</div>
@@ -1023,7 +1023,7 @@ export const Reports: React.FC = () => {
 									fill="none"
 									stroke="#6b7280"
 									strokeWidth="1.5"
-								>
+								aria-hidden="true">
 									<circle cx="8" cy="8" r="6.5" />
 									<path d="M8 7.5v3M8 5.5h.01" />
 								</svg>
@@ -1047,7 +1047,7 @@ export const Reports: React.FC = () => {
 									fill="none"
 									stroke="#6b7280"
 									strokeWidth="1.5"
-								>
+								aria-hidden="true">
 									<path d="M4 6l4 4 4-4" />
 								</svg>
 							</div>
@@ -1426,7 +1426,7 @@ export const Reports: React.FC = () => {
 											fill="none"
 											stroke="currentColor"
 											strokeWidth="1.8"
-										>
+										aria-hidden="true">
 											<ellipse cx="8" cy="8" rx="7" ry="4.5" />
 											<circle
 												cx="8"
@@ -1456,7 +1456,7 @@ export const Reports: React.FC = () => {
 											fill="none"
 											stroke="currentColor"
 											strokeWidth="2"
-										>
+										aria-hidden="true">
 											<path d="M8 2v8M4 8l4 4 4-4" />
 											<path d="M2 14h12" />
 										</svg>
@@ -1873,10 +1873,10 @@ export const Reports: React.FC = () => {
 																{entries.map((e, ei) => {
 																	const statusBg =
 																		e.status === "Approved"
-																			? { bg: "#dcfce7", color: "#16a34a" }
+																			? { bg: "#dcfce7", color: "#166534" }
 																			: e.status === "Rejected"
-																				? { bg: "#fee2e2", color: "#dc2626" }
-																				: { bg: "#f3f4f6", color: "#6b7280" };
+																				? { bg: "#fee2e2", color: "#b91c1c" }
+																				: { bg: "#f3f4f6", color: "#57606e" };
 																	return (
 																		<tr key={ei}>
 																			<td className="reports__td-nowrap">

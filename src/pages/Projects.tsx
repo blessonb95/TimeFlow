@@ -102,7 +102,7 @@ export const Projects: React.FC = () => {
 							fill="none"
 							stroke="currentColor"
 							strokeWidth="1.5"
-						>
+						aria-hidden="true">
 							<circle cx="6.5" cy="6.5" r="4.5" />
 							<path d="M10.5 10.5L14 14" />
 						</svg>
@@ -149,7 +149,7 @@ export const Projects: React.FC = () => {
 								stroke="currentColor"
 								strokeWidth="1.5"
 								className="projects__view-icon"
-							>
+							aria-hidden="true">
 								<rect x="1.5" y="1.5" width="5" height="5" rx="1" />
 								<rect x="9.5" y="1.5" width="5" height="5" rx="1" />
 								<rect x="1.5" y="9.5" width="5" height="5" rx="1" />
@@ -169,7 +169,7 @@ export const Projects: React.FC = () => {
 								stroke="currentColor"
 								strokeWidth="1.5"
 								className="projects__view-icon"
-							>
+							aria-hidden="true">
 								<path d="M1.5 4h13M1.5 8h13M1.5 12h13" />
 							</svg>
 						</button>
@@ -246,7 +246,7 @@ export const Projects: React.FC = () => {
 														fill="none"
 														stroke="currentColor"
 														strokeWidth="1.6"
-													>
+													aria-hidden="true">
 														<path d="M11 2a2 2 0 0 1 2 2l-8 8-4 1 1-4 8-8z" />
 													</svg>
 												</button>
@@ -267,7 +267,7 @@ export const Projects: React.FC = () => {
 											strokeWidth="2"
 											strokeLinecap="round"
 											strokeLinejoin="round"
-										>
+										aria-hidden="true">
 											<path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14" />
 										</svg>
 										<div>
@@ -459,7 +459,7 @@ export const Projects: React.FC = () => {
 														strokeWidth="2"
 														strokeLinecap="round"
 														strokeLinejoin="round"
-													>
+													aria-hidden="true">
 														<path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14" />
 													</svg>
 													<span>
@@ -520,7 +520,7 @@ export const Projects: React.FC = () => {
 															fill="none"
 															stroke="currentColor"
 															strokeWidth="1.6"
-														>
+														aria-hidden="true">
 															<path d="M11 2a2 2 0 0 1 2 2l-8 8-4 1 1-4 8-8z" />
 														</svg>
 													</button>

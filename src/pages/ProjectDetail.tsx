@@ -22,7 +22,7 @@ const PRIORITY_META: Record<string, { label: string; bg: string; color: string }
   Critical: { label: 'Critical', bg: '#fee2e2', color: '#991b1b' },
   High:     { label: 'High',     bg: '#fff3e0', color: '#e65100' },
   Medium:   { label: 'Medium',   bg: '#e8f5e9', color: '#2e7d32' },
-  Low:      { label: 'Low',      bg: '#f3f4f6', color: '#6b7280' },
+  Low:      { label: 'Low',      bg: '#f3f4f6', color: '#57606e' },
 };
 
 type TaskFilter = 'all' | 'In Progress' | 'Todo' | 'Completed' | 'Not Started';
@@ -120,11 +120,11 @@ export const ProjectDetail: React.FC = () => {
       {/* Breadcrumb */}
       <div className="proj-detail__breadcrumb">
         <button type="button" className="proj-detail__back" onClick={() => navigate('/projects')}>
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10 12L6 8l4-4"/></svg>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M10 12L6 8l4-4"/></svg>
           Back
         </button>
         <button type="button" className="proj-detail__breadcrumb-sep" onClick={() => navigate('/projects')}>Projects</button>
-        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" className="proj-detail__breadcrumb-chevron"><path d="M6 12l4-4-4-4"/></svg>
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" className="proj-detail__breadcrumb-chevron" aria-hidden="true"><path d="M6 12l4-4-4-4"/></svg>
         <span className="proj-detail__breadcrumb-current">Detail</span>
       </div>
 
@@ -133,7 +133,7 @@ export const ProjectDetail: React.FC = () => {
         <div className="proj-detail__header-top">
           <div className="proj-detail__header-left">
             <div className="proj-detail__icon" style={{ background: `${ex.color}20`, color: ex.color }}>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" width="20" height="20">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" width="20" height="20" aria-hidden="true">
                 <path d="M1.5 4.5A1.5 1.5 0 013 3h3.5l1.5 1.5H13A1.5 1.5 0 0114.5 6v6A1.5 1.5 0 0113 13.5H3A1.5 1.5 0 011.5 12V4.5z"/>
               </svg>
             </div>
@@ -157,7 +157,7 @@ export const ProjectDetail: React.FC = () => {
                 className="btn btn--ghost btn--sm proj-detail__edit-btn"
                 onClick={() => setShowEditModal(true)}
               >
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M11 2a2 2 0 0 1 2 2l-8 8-4 1 1-4 8-8z" />
                 </svg>
                 Edit
@@ -169,7 +169,7 @@ export const ProjectDetail: React.FC = () => {
         <p className="proj-detail__desc">{project.description || 'No description provided.'}</p>
 
         <div className="proj-detail__lead-banner">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14" />
           </svg>
           <div>
@@ -231,7 +231,7 @@ export const ProjectDetail: React.FC = () => {
               {project.totalHours > 0 ? 'Budget vs Logged Hours' : 'Logged Timesheet Hours'}
             </div>
             {project.totalHours > 0 ? (
-              <svg width="100%" viewBox="0 0 450 160" preserveAspectRatio="none" className="proj-detail__budget-svg">
+              <svg width="100%" viewBox="0 0 450 160" preserveAspectRatio="none" className="proj-detail__budget-svg" aria-hidden="true">
                 {[0, Math.round(project.totalHours * 0.25), Math.round(project.totalHours * 0.5), Math.round(project.totalHours * 0.75), project.totalHours || 100].map((v, i) => {
                   const maxBudget = project.totalHours || 100;
                   const y = 15 + (1 - v / maxBudget) * 115;
@@ -271,9 +271,9 @@ export const ProjectDetail: React.FC = () => {
             <div className="proj-detail__chart-title">Task Distribution</div>
             <div className="proj-detail__task-dist">
               {[
-                { label: 'Completed',   count: completedTasksCount,  color: '#22c55e', barColor: '#22c55e' },
-                { label: 'In Progress', count: inProgressTasksCount, color: '#3b82f6', barColor: '#3b82f6' },
-                { label: 'Todo',        count: todoTasksCount,       color: '#6b7280', barColor: '#d1d5db' },
+                { label: 'Completed',   count: completedTasksCount,  color: '#15803d', barColor: '#22c55e' },
+                { label: 'In Progress', count: inProgressTasksCount, color: '#2563eb', barColor: '#3b82f6' },
+                { label: 'Todo',        count: todoTasksCount,       color: '#57606e', barColor: '#d1d5db' },
               ].map(item => (
                 <div key={item.label} className="proj-detail__dist-row">
                   <div className="proj-detail__dist-dot" style={{ background: item.color }}/>
@@ -334,7 +334,7 @@ export const ProjectDetail: React.FC = () => {
                 ))}
               </div>
               <button type="button" className="task-panel__add-btn" onClick={() => setShowDrawer(true)}>
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                   <path d="M8 3v10M3 8h10"/>
                 </svg>
                 Log task
@@ -431,7 +431,7 @@ export const ProjectDetail: React.FC = () => {
                         onClick={() => handleOpenTaskDrawer(t)}
                         className="task-panel__view-btn"
                       >
-                        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                           <path d="M1 8s3-5.5 7-5.5S15 8 15 8s-3 5.5-7 5.5S1 8 1 8z"/>
                           <circle cx="8" cy="8" r="2.5"/>
                         </svg>
@@ -468,7 +468,7 @@ export const ProjectDetail: React.FC = () => {
       {activeTab === 'team' && (
         <div>
           <div className="proj-detail__section-label">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14" />
             </svg>
             <span>Project Manager(s)</span>
@@ -488,7 +488,7 @@ export const ProjectDetail: React.FC = () => {
                       onClick={() => setSelectedMemberLogId(memberLog?.id || `user_${m.id}`)}
                       className="proj-detail__team-timesheet-btn"
                     >
-                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                         <path d="M1 8s3-5.5 7-5.5S15 8 15 8s-3 5.5-7 5.5S1 8 1 8z"/>
                         <circle cx="8" cy="8" r="2.5"/>
                       </svg>
@@ -508,7 +508,7 @@ export const ProjectDetail: React.FC = () => {
           </div>
 
           <div className="proj-detail__section-label">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
             <span>Team Members</span>
@@ -527,7 +527,7 @@ export const ProjectDetail: React.FC = () => {
                     onClick={() => setSelectedMemberLogId(memberLog?.id || `user_${m.id}`)}
                     className="proj-detail__team-timesheet-btn"
                   >
-                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                       <path d="M1 8s3-5.5 7-5.5S15 8 15 8s-3 5.5-7 5.5S1 8 1 8z"/>
                       <circle cx="8" cy="8" r="2.5"/>
                     </svg>

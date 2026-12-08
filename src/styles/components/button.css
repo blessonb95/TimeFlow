@@ -1,8 +1,8 @@
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  gap: 0.55em;
+  padding: 0.5714em 1.1429em;
   border-radius: 624.9375rem;
   font-size: 0.875rem;
   font-weight: 500;
@@ -137,16 +137,16 @@
   display: block;
 }
 .btn--sm {
-  padding: 0.3125rem 0.6875rem;
+  padding: 0.3846em 0.8462em;
   font-size: 0.8125rem;
 }
 .btn--lg {
-  padding: 0.625rem 1.25rem;
+  padding: 0.6667em 1.3333em;
   font-size: 0.9375rem;
 }
 .btn svg {
-  width: 0.9375rem;
-  height: 0.9375rem;
+  width: 1.07em;
+  height: 1.07em;
 }
 .btn:disabled {
   opacity: 0.5;

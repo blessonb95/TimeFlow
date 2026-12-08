@@ -99,7 +99,7 @@
 	&__stat-label {
 		font-size: 0.6875rem;
 		font-weight: 700;
-		color: #64748b;
+		color: #475569;
 		text-transform: uppercase;
 		letter-spacing: 0.03125rem;
 		margin-bottom: 0.125rem;
@@ -116,7 +116,7 @@
 			color: @deep-navy;
 		}
 		&--over {
-			color: #dc2626;
+			color: #b91c1c;
 		}
 		&--remaining {
 			color: @success-green;
@@ -128,13 +128,13 @@
 		margin-left: 0.125rem;
 
 		&--primary {
-			color: @blue-500;
+			color: @blue-600;
 		}
 		&--target {
-			color: @gray-500;
+			color: @color-text-muted;
 		}
 		&--over {
-			color: #ef4444;
+			color: #b91c1c;
 		}
 		&--remaining {
 			color: @success-green;
@@ -405,7 +405,7 @@
 			display: block;
 			font-size: 0.6875rem;
 			font-weight: 500;
-			color: #6b7280;
+			color: #57606e;
 			margin-top: 0.125rem;
 			line-height: 1.2;
 			white-space: nowrap;
@@ -425,7 +425,7 @@
 					}
 					.worklogs__grid-remove-btn {
 						opacity: 1;
-						color: #6b7280;
+						color: #57606e;
 					}
 				}
 			}
@@ -575,7 +575,7 @@
 			border: none;
 			font-size: 0.8125rem;
 			font-weight: 500;
-			color: #6b7280;
+			color: #57606e;
 			cursor: pointer;
 			transition: color 0.15s ease;
 			padding: 0;
@@ -642,7 +642,7 @@
 				padding-left: 1.25rem;
 				font-size: 0.6875rem;
 				font-weight: 700;
-				color: #6b7280;
+				color: #57606e;
 				text-transform: uppercase;
 				letter-spacing: 0.05em;
 			}
@@ -806,7 +806,7 @@
 			color: #2563eb;
 		}
 		&--other {
-			color: #6b7280;
+			color: #57606e;
 		}
 	}
 	&__task-status-dot {
@@ -1024,7 +1024,7 @@
 
 		&--completed {
 			background: @green-100;
-			color: @green-600;
+			color: @green-700;
 			border: 0.0625rem solid @green-500;
 		}
 		&--in-progress {
@@ -1034,7 +1034,7 @@
 		}
 		&--not-started {
 			background: @gray-100;
-			color: @gray-500;
+			color: @color-text-muted;
 			border: 0.0625rem solid @gray-300;
 		}
 	}
@@ -1059,7 +1059,7 @@
 		transition: all 0.15s ease;
 		background: #f8fafc;
 		border: 0.0625rem solid #e2e8f0;
-		color: #64748b;
+		color: #475569;
 
 		svg {
 			width: 0.9375rem;
@@ -1075,7 +1075,7 @@
 	&__delete-btn:hover {
 		background: #fef2f2;
 		border-color: #fecaca;
-		color: #ef4444;
+		color: #b91c1c;
 	}
 	&__locked-badge {
 		display: inline-flex;
@@ -1083,7 +1083,7 @@
 		gap: 0.3125rem;
 		font-size: 0.6875rem;
 		font-weight: 600;
-		color: #64748b;
+		color: #475569;
 		background: #f1f5f9;
 		padding: 0.1875rem 0.5rem;
 		border-radius: 0.375rem;
@@ -1275,7 +1275,7 @@
 			border-radius: 0.5625rem;
 			border: none;
 			background: transparent;
-			color: #64748b;
+			color: #475569;
 			font-size: 0.8125rem;
 			font-weight: 600;
 
@@ -1295,7 +1295,7 @@
 		justify-content: center;
 		margin-left: auto;
 		background: #f1f5f9;
-		color: #64748b;
+		color: #475569;
 		font-size: 0.8125rem;
 		font-weight: 600;
 		padding: 0.4375rem 0.875rem;
@@ -1322,7 +1322,7 @@
 	.worklogs__week-btn {
 		width: 2.25rem;
 		height: 2.25rem;
-		color: #64748b;
+		color: #475569;
 		flex-shrink: 0;
 
 		svg {
@@ -1408,7 +1408,7 @@
 			border-color: #dbeafe;
 
 			.worklogs__stat-label {
-				color: #3b82f6;
+				color: #2563eb;
 			}
 			.worklogs__stat-val--primary,
 			.worklogs__stat-unit--primary {
@@ -1421,7 +1421,7 @@
 			border-color: #eef2f6;
 
 			.worklogs__stat-label {
-				color: #94a3b8;
+				color: #525c6a;
 			}
 			.worklogs__stat-val--target,
 			.worklogs__stat-unit--target {
@@ -1434,7 +1434,7 @@
 			border-color: #eef2f6;
 
 			.worklogs__stat-label {
-				color: #94a3b8;
+				color: #525c6a;
 			}
 			.worklogs__stat-val--remaining,
 			.worklogs__stat-unit--remaining {
@@ -1447,7 +1447,7 @@
 			border-color: #fecaca;
 
 			.worklogs__stat-label {
-				color: #ef4444;
+				color: #b91c1c;
 			}
 		}
 	}

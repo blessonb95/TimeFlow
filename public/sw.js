@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'timeflow-shell-v1';
+const CACHE_VERSION = 'timeflow-shell-v3';
 const STATIC_ASSETS = [
   './',
   './index.html',

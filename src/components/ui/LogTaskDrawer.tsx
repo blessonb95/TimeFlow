@@ -323,7 +323,7 @@ export const LogTaskDrawer: React.FC<DrawerProps> = ({
 					fill="none"
 					stroke="currentColor"
 					strokeWidth="1.5"
-				>
+				aria-hidden="true">
 					<circle cx="8" cy="8" r="6.25" />
 					<path
 						d="M8 5v3.5M8 11h.01"
@@ -356,7 +356,7 @@ export const LogTaskDrawer: React.FC<DrawerProps> = ({
 							fill="none"
 							stroke="currentColor"
 							strokeWidth="1.5"
-						>
+						aria-hidden="true">
 							<path d="M3 3l10 10M13 3L3 13" />
 						</svg>
 					</button>
@@ -364,7 +364,7 @@ export const LogTaskDrawer: React.FC<DrawerProps> = ({
 				<div className="drawer__body">
 					{isUserDisabled && (
 						<div className="drawer__disabled-banner">
-							<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#dc2626" strokeWidth="1.8">
+							<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#dc2626" strokeWidth="1.8" aria-hidden="true">
 								<circle cx="8" cy="8" r="6" />
 								<path d="M5 5l6 6M11 5l-6 6" />
 							</svg>
@@ -373,7 +373,7 @@ export const LogTaskDrawer: React.FC<DrawerProps> = ({
 					)}
 					{!isOnline && !isReadOnly && (
 						<div className="drawer__offline-banner" role="status">
-							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
 								<circle cx="8" cy="8" r="6.5" />
 								<path d="M8 4.5v3.8l2.4 1.6" strokeLinecap="round" />
 							</svg>

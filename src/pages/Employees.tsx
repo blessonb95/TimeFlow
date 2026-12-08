@@ -67,7 +67,7 @@ const InviteModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           <div className="invite-modal__header-left">
             <div className="invite-modal__title-row">
               <div className="invite-modal__icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" strokeWidth="1.6">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" strokeWidth="1.6" aria-hidden="true">
                   <path d="M8 1v14M1 8h14"/>
                 </svg>
               </div>
@@ -299,7 +299,7 @@ export const Employees: React.FC = () => {
               className="btn btn--ghost btn--sm employees__invite-btn"
               onClick={() => setShowInviteModal(true)}
             >
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <path d="M1 8.5A5.5 5.5 0 0112 5M8 1l2.5 2.5L8 6"/>
                 <circle cx="12" cy="12" r="3"/>
                 <path d="M12 11v2M11 12h2"/>
@@ -322,7 +322,7 @@ export const Employees: React.FC = () => {
       {/* Search + Dept Tabs */}
       <div className="employees__toolbar">
         <div className="employees__search">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5L14 14"/>
           </svg>
           <input aria-label="Search employees" type="search" placeholder="Search employees…" value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} />
@@ -330,10 +330,10 @@ export const Employees: React.FC = () => {
         <div className="employees__toolbar-right">
           <div className="employees__view-toggle" role="group" aria-label="Employee display mode">
             <button type="button" aria-label="List view" aria-pressed={viewMode === 'list'} className={`employees__view-btn${viewMode === 'list' ? ' employees__view-btn--active' : ''}`} onClick={() => setViewMode('list')} title="List View">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M1.5 4h13M1.5 8h13M1.5 12h13"/></svg>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M1.5 4h13M1.5 8h13M1.5 12h13"/></svg>
             </button>
             <button type="button" aria-label="Grid view" aria-pressed={viewMode === 'grid'} className={`employees__view-btn${viewMode === 'grid' ? ' employees__view-btn--active' : ''}`} onClick={() => setViewMode('grid')} title="Grid View">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>
             </button>
           </div>
         </div>
