@@ -19,11 +19,11 @@
       "src": "logo-only.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "maskable"
+      "purpose": "any"
     },
     {
       "src": "logo-only.png",
-      "sizes": "192x192 512x512",
+      "sizes": "310x310",
       "type": "image/png",
       "purpose": "any"
     }
