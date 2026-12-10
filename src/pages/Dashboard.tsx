@@ -732,7 +732,19 @@ const ManagerDashboard: React.FC = () => {
 	const pendingItems = members.filter((m) => m.status === "pending");
 	const approvedItems = members.filter((m) => m.status === "approved");
 	const pendingCount = pendingItems.length;
-	const pendingHours = pendingItems.reduce((acc, m) => acc + m.hours, 0).toFixed(1);
+	// Match the exact Pending count & hours shown on the Approvals screen (for both live API and guest mode)
+	const pendingApprovalRecords = approvals.filter((a: any) => a?.status === "Pending");
+	const reviewApprovalsCount = approvalsQuery.data
+		? pendingApprovalRecords.length
+		: (data.pendingApprovals ?? pendingCount);
+	const reviewApprovalsHours = (
+		approvalsQuery.data
+			? pendingApprovalRecords.reduce(
+					(acc: number, a: any) => acc + (Number(a?.hours) || 0),
+					0
+				)
+			: pendingItems.reduce((acc, m) => acc + m.hours, 0)
+	).toFixed(1);
 
 	const totalHoursLogged =
 		data.teamHours != null && Number.isFinite(Number(data.teamHours))
@@ -847,7 +859,6 @@ const ManagerDashboard: React.FC = () => {
 					<p className="dashboard__meta">{formattedToday}</p>
 				</div>
 				<div className="dashboard__header-actions">
-					<AiWeeklySummaryButton />
 					{hasApprovedInSession && (
 						<button
 							type="button"
@@ -871,15 +882,7 @@ const ManagerDashboard: React.FC = () => {
 							<span>Reset demo data</span>
 						</button>
 					)}
-					{role !== "admin" && (
-						<button
-							type="button"
-							className="btn btn--secondary"
-							onClick={() => navigate("/approvals")}
-						>
-							Review approvals ({pendingCount})
-						</button>
-					)}
+					<AiWeeklySummaryButton />
 				</div>
 			</div>
 
@@ -930,6 +933,15 @@ const ManagerDashboard: React.FC = () => {
 							>
 								<span aria-hidden="true">+</span> Log {currentDayName} Hours
 							</button>
+							{role !== "admin" && (
+								<button
+									type="button"
+									className="dashboard__week-hero-secondary-btn"
+									onClick={() => navigate("/approvals")}
+								>
+									Review approvals ({reviewApprovalsCount})
+								</button>
+							)}
 						</div>
 					</div>
 
@@ -940,7 +952,11 @@ const ManagerDashboard: React.FC = () => {
 			{/* 3. FOUR MINIMALIST KPI CARDS WITH LIGHT GRADIENTS & 3D ICONS */}
 			<section aria-label="Key Metrics" className="dashboard__mgr-kpis">
 				{/* Card 1: Hours Logged */}
-				<div className="dashboard__mgr-kpi-card dashboard__mgr-kpi-card--blue">
+				<button
+					type="button"
+					className="dashboard__mgr-kpi-card dashboard__mgr-kpi-card--clickable dashboard__mgr-kpi-card--blue"
+					onClick={() => navigate("/work-logs")}
+				>
 					<div className="dashboard__mgr-kpi-top">
 						<span className="dashboard__mgr-kpi-label">Hours Logged</span>
 						<span className="dashboard__mgr-kpi-pill dashboard__mgr-kpi-pill--blue">
@@ -1070,10 +1086,14 @@ const ManagerDashboard: React.FC = () => {
 						<circle cx="63" cy="58" r="3.2" fill="#1D4ED8" />
 						<circle cx="43" cy="36" r="4" fill="#60A5FA" fillOpacity="0.45" />
 					</svg>
-				</div>
+				</button>
 
 				{/* Card 2: Avg Utilization */}
-				<div className="dashboard__mgr-kpi-card dashboard__mgr-kpi-card--indigo">
+				<button
+					type="button"
+					className="dashboard__mgr-kpi-card dashboard__mgr-kpi-card--clickable dashboard__mgr-kpi-card--indigo"
+					onClick={() => navigate("/reports")}
+				>
 					<div className="dashboard__mgr-kpi-top">
 						<span className="dashboard__mgr-kpi-label">Avg Utilization</span>
 						<span className="dashboard__mgr-kpi-pill dashboard__mgr-kpi-pill--indigo">
@@ -1159,10 +1179,14 @@ const ManagerDashboard: React.FC = () => {
 							strokeWidth="2.5"
 						/>
 					</svg>
-				</div>
+				</button>
 
 				{/* Card 3: Active Projects */}
-				<div className="dashboard__mgr-kpi-card dashboard__mgr-kpi-card--emerald">
+				<button
+					type="button"
+					className="dashboard__mgr-kpi-card dashboard__mgr-kpi-card--clickable dashboard__mgr-kpi-card--emerald"
+					onClick={() => navigate("/projects")}
+				>
 					<div className="dashboard__mgr-kpi-top">
 						<span className="dashboard__mgr-kpi-label">Active Projects</span>
 						<span className="dashboard__mgr-kpi-pill dashboard__mgr-kpi-pill--emerald">
@@ -1271,13 +1295,15 @@ const ManagerDashboard: React.FC = () => {
 							strokeLinecap="round"
 						/>
 					</svg>
-				</div>
+				</button>
 
 				{/* Card 4: Awaiting Approval */}
-				<div
+				<button
+					type="button"
 					id="approval-card"
-					className={`dashboard__mgr-kpi-card ${
-						pendingCount > 0
+					onClick={() => navigate("/approvals")}
+					className={`dashboard__mgr-kpi-card dashboard__mgr-kpi-card--clickable ${
+						reviewApprovalsCount > 0
 							? "dashboard__mgr-kpi-card--amber"
 							: "dashboard__mgr-kpi-card--emerald"
 					}`}
@@ -1287,23 +1313,23 @@ const ManagerDashboard: React.FC = () => {
 						<span
 							id="approval-pill"
 							className={`dashboard__mgr-kpi-pill ${
-								pendingCount > 0
+								reviewApprovalsCount > 0
 									? "dashboard__mgr-kpi-pill--amber"
 									: "dashboard__mgr-kpi-pill--emerald-strong"
 							}`}
 						>
-							{pendingCount > 0 ? `${pendingHours}h pending` : "0.0h pending"}
+							{reviewApprovalsCount > 0 ? `${reviewApprovalsHours}h pending` : "0.0h pending"}
 						</span>
 					</div>
 
 					<div className="dashboard__mgr-kpi-body">
 						<div id="approval-number" className="dashboard__mgr-kpi-value">
-							{pendingCount}
+							{reviewApprovalsCount}
 						</div>
 						<p
 							id="approval-subtext"
 							className={`dashboard__mgr-kpi-sub dashboard__mgr-kpi-sub--with-dot ${
-								pendingCount > 0
+								reviewApprovalsCount > 0
 									? "dashboard__mgr-kpi-sub--amber"
 									: "dashboard__mgr-kpi-sub--emerald"
 							}`}
@@ -1311,14 +1337,14 @@ const ManagerDashboard: React.FC = () => {
 							<span
 								id="approval-dot"
 								className={`dashboard__mgr-dot ${
-									pendingCount > 0
+									reviewApprovalsCount > 0
 										? "dashboard__mgr-dot--amber-pulse"
 										: "dashboard__mgr-dot--emerald"
 								}`}
 								aria-hidden="true"
 							/>
 							<span id="approval-subtext-label">
-								{pendingCount > 0 ? "Needs action" : "All approved"}
+								{reviewApprovalsCount > 0 ? "Needs action" : "All approved"}
 							</span>
 						</p>
 					</div>
@@ -1382,7 +1408,7 @@ const ManagerDashboard: React.FC = () => {
 							strokeLinejoin="round"
 						/>
 					</svg>
-				</div>
+				</button>
 			</section>
 
 			{/* 4. TEAM SUBMISSIONS TABLE (MAX 4 ROWS INITIAL + SHOW MORE BUTTON) */}

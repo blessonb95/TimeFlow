@@ -3,6 +3,7 @@ import { NavLink, Link } from 'react-router-dom';
 import { useAppStore } from '../../store/useAppStore';
 import { useApprovals } from '../../hooks/useApprovals';
 import { Avatar } from '../ui/Avatar';
+import { BrandLockup } from '../ui/BrandLockup';
 
 const IconDashboard = () => (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -99,12 +100,8 @@ export const Sidebar: React.FC<{ inert?: boolean }> = ({ inert = false }) => {
             />
           </button>
         ) : (
-          <Link to="/dashboard" className="sidebar__logo-link" title="TimeFlow Dashboard">
-            <img
-              src={`${import.meta.env.BASE_URL}logo-with-name.png`}
-              alt="TimeFlow"
-              className="sidebar__logo-img"
-            />
+          <Link to="/dashboard" className="sidebar__logo-link" title="TimeFlow Dashboard" aria-label="TimeFlow Dashboard">
+            <BrandLockup variant="sidebar" />
           </Link>
         )}
         {!isSidebarCollapsed && (
