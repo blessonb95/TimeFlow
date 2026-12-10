@@ -7,7 +7,6 @@ import { Avatar } from '../components/ui/Avatar';
 import { Pagination } from '../components/ui/Pagination';
 import { EditProjectModal } from '../components/ui/EditProjectModal';
 import { LogTaskDrawer } from '../components/ui/LogTaskDrawer';
-import { TimesheetReviewModal } from '../components/ui/TimesheetReviewModal';
 import { formatDisplayDate } from '../utils/date';
 import { useAppStore } from '../store/useAppStore';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
@@ -39,7 +38,6 @@ export const ProjectDetail: React.FC = () => {
   const [showDrawer, setShowDrawer] = useState(false);
   const [editingTaskLog, setEditingTaskLog] = useState<any | null>(null);
   const [isReadOnlyDrawer, setIsReadOnlyDrawer] = useState(false);
-  const [selectedMemberLogId, setSelectedMemberLogId] = useState<string | null>(null);
 
   const { data: project, isLoading, isFetching, isError, refetch } = useProject(id || '');
 
@@ -475,28 +473,14 @@ export const ProjectDetail: React.FC = () => {
           </div>
           <div className="proj-detail__team-grid proj-detail__team-grid--managers">
             {members.filter((m: any) => m.role === 'manager').length > 0 ? (
-              members.filter((m: any) => m.role === 'manager').map((m: any) => {
-                const memberLog = tasks.find((t: any) => t.assignee?.name === m.name || t.employeeName === m.name || t.assignee?.initials === m.initials);
-                return (
-                  <div key={m.id} className="proj-detail__team-card proj-detail__team-card--manager">
-                    <Avatar initials={m.initials} color={m.color} size="lg"/>
-                    <div className="proj-detail__team-name">{m.name}</div>
-                    <div className="proj-detail__team-role proj-detail__team-role--manager">Project Manager</div>
-                    <Badge variant="blue" dot>Lead</Badge>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedMemberLogId(memberLog?.id || `user_${m.id}`)}
-                      className="proj-detail__team-timesheet-btn"
-                    >
-                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                        <path d="M1 8s3-5.5 7-5.5S15 8 15 8s-3 5.5-7 5.5S1 8 1 8z"/>
-                        <circle cx="8" cy="8" r="2.5"/>
-                      </svg>
-                      View Timesheet
-                    </button>
-                  </div>
-                );
-              })
+              members.filter((m: any) => m.role === 'manager').map((m: any) => (
+                <div key={m.id} className="proj-detail__team-card proj-detail__team-card--manager">
+                  <Avatar initials={m.initials} color={m.color} size="lg"/>
+                  <div className="proj-detail__team-name">{m.name}</div>
+                  <div className="proj-detail__team-role proj-detail__team-role--manager">Project Manager</div>
+                  <Badge variant="blue" dot>Lead</Badge>
+                </div>
+              ))
             ) : (
               <div className="proj-detail__team-card proj-detail__team-card--manager">
                 <Avatar initials={DEFAULT_MANAGER_USER.initials} color={DEFAULT_MANAGER_USER.color} size="lg"/>
@@ -514,28 +498,14 @@ export const ProjectDetail: React.FC = () => {
             <span>Team Members</span>
           </div>
           <div className="proj-detail__team-grid">
-            {members.filter((m: any) => m.role !== 'manager').map((m: any) => {
-              const memberLog = tasks.find((t: any) => t.assignee?.name === m.name || t.employeeName === m.name || t.assignee?.initials === m.initials);
-              return (
-                <div key={m.id} className="proj-detail__team-card">
-                  <Avatar initials={m.initials} color={m.color} size="lg"/>
-                  <div className="proj-detail__team-name">{m.name}</div>
-                  <div className="proj-detail__team-role">{m.designation || 'Team Member'}</div>
-                  <Badge variant="green" dot>Active</Badge>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedMemberLogId(memberLog?.id || `user_${m.id}`)}
-                    className="proj-detail__team-timesheet-btn"
-                  >
-                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                      <path d="M1 8s3-5.5 7-5.5S15 8 15 8s-3 5.5-7 5.5S1 8 1 8z"/>
-                      <circle cx="8" cy="8" r="2.5"/>
-                    </svg>
-                    View Timesheet
-                  </button>
-                </div>
-              );
-            })}
+            {members.filter((m: any) => m.role !== 'manager').map((m: any) => (
+              <div key={m.id} className="proj-detail__team-card">
+                <Avatar initials={m.initials} color={m.color} size="lg"/>
+                <div className="proj-detail__team-name">{m.name}</div>
+                <div className="proj-detail__team-role">{m.designation || 'Team Member'}</div>
+                <Badge variant="green" dot>Active</Badge>
+              </div>
+            ))}
             {members.filter((m: any) => m.role !== 'manager').length === 0 && (
               <div className="proj-detail__team-empty">No additional team members assigned yet.</div>
             )}
@@ -565,13 +535,6 @@ export const ProjectDetail: React.FC = () => {
         />
       )}
 
-      {selectedMemberLogId && (
-        <TimesheetReviewModal
-          approvalId={selectedMemberLogId}
-          readOnly={true}
-          onClose={() => setSelectedMemberLogId(null)}
-        />
-      )}
     </div>
   );
 };

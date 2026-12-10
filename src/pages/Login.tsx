@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLogin } from "../hooks/useAuth";
+import { BrandLockup } from "../components/ui/BrandLockup";
 import { useAppStore } from "../store/useAppStore";
 
 // ─── Feature bullets shown in the left panel ─────────────────────────────────
@@ -188,11 +189,7 @@ export const Login: React.FC = () => {
 			<main className="auth-page__right">
 				<div className="auth-page__form-wrap">
 					<div className="auth-page__form-header">
-						<img
-							src={`${import.meta.env.BASE_URL}logo-with-name.png`}
-							alt="TimeFlow"
-							className="auth-page__form-logo"
-						/>
+						<BrandLockup variant="auth" className="auth-page__form-logo" />
 						<h1 className="auth-page__title">Log in to your account</h1>
 					</div>
 
